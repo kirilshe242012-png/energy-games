@@ -3,617 +3,679 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ENERGY GAMES — Play & Win</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;600;700;800&display=swap');
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENERGY GAMES — бесплатные мини-игры онлайн</title>
+<meta name="description" content="ENERGY GAMES — игровой портал с бесплатными браузерными мини-играми: Energy Clicker, гонки и испытание на реакцию. Играй прямо в браузере!">
+<meta name="keywords" content="Energy Games, мини игры онлайн, Energy Clicker, браузерные игры, гонки, игра на реакцию">
+<meta name="author" content="ENERGY GAMES">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#080817">
+<link rel="canonical" href="https://kirilshe242012-png.github.io/energy-games/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ENERGY GAMES — игровой портал">
+<meta property="og:description" content="Играй в Energy Clicker, неоновые гонки и испытания на реакцию прямо в браузере.">
+<meta property="og:url" content="https://kirilshe242012-png.github.io/energy-games/">
 
+<style>
 :root {
-  --bg:#070713;
-  --panel:#111326;
+  --bg:#080817;
+  --panel:#121329;
+  --text:#f5f6ff;
+  --muted:#a5a8c7;
+  --cyan:#42e8ff;
   --purple:#a855f7;
-  --blue:#00d9ff;
-  --green:#31ffad;
-  --text:#f6f5ff;
-  --muted:#9898b5;
+  --pink:#ff4fd8;
+  --green:#55f6a5;
+  --gold:#ffd166;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- background:
- radial-gradient(ellipse at 10% 10%,#35105a66,transparent 35%),
- radial-gradient(ellipse at 90% 30%,#003f6466,transparent 35%),
- var(--bg);
- color:var(--text);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%,#20204e 0,transparent 32%),
+    radial-gradient(circle at 90% 20%,#34154b 0,transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
 }
-button{font:inherit;cursor:pointer}
-.topbar{
- display:flex;justify-content:space-between;align-items:center;
- padding:17px 6%;border-bottom:1px solid #ffffff18;
- background:#090918dd;position:sticky;top:0;z-index:20;
- backdrop-filter:blur(15px);
+button {font:inherit;cursor:pointer;border:0}
+a {color:inherit;text-decoration:none}
+.wrap {width:min(1100px,92%);margin:auto}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#090918ef;
+  border-bottom:1px solid #ffffff18;
+  backdrop-filter:blur(14px);
 }
-.logo{
- font-family:Orbitron,sans-serif;font-weight:900;
- font-size:23px;letter-spacing:2px;
- background:linear-gradient(90deg,var(--blue),var(--purple),#ff4fbd);
- -webkit-background-clip:text;color:transparent;
+.nav {
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
 }
-.logo span{color:white}
-.nav{display:flex;gap:10px;align-items:center}
-.nav button{
- background:transparent;border:1px solid #ffffff20;color:white;
- padding:10px 15px;border-radius:10px;
+.logo {font-weight:1000;letter-spacing:1px;font-size:21px}
+.logo span {color:var(--cyan);text-shadow:0 0 15px #42e8ff99}
+.navlinks {display:flex;gap:18px;color:var(--muted);font-size:14px}
+.navlinks a:hover {color:var(--cyan)}
+.hero {padding:66px 0 42px;text-align:center}
+.eyebrow {
+  display:inline-block;
+  padding:8px 13px;
+  border:1px solid #42e8ff55;
+  border-radius:99px;
+  color:var(--cyan);
+  background:#42e8ff10;
+  font-size:12px;
+  letter-spacing:1.5px;
+  font-weight:bold;
 }
-.nav button:hover{border-color:var(--blue);color:var(--blue)}
-.hero{
- max-width:1150px;margin:45px auto 30px;padding:30px 22px;
- text-align:center;position:relative;
+.hero h1 {
+  font-size:clamp(38px,7vw,76px);
+  margin:18px 0 12px;
+  line-height:1.02;
+  letter-spacing:-2px;
 }
-.eyebrow{color:var(--blue);letter-spacing:5px;font-size:12px;font-weight:800}
-.hero h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(36px,7vw,75px);
- margin:15px 0;
- text-shadow:0 0 30px #9b4dff88;
+.gradient {
+  background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.gradient{
- background:linear-gradient(90deg,#00eaff,#a855f7,#ff55b8);
- -webkit-background-clip:text;color:transparent;
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:0 auto 25px;
+  line-height:1.6;
 }
-.hero p{color:var(--muted);font-size:16px;line-height:1.7}
-.primary{
- border:0;color:#080817;font-weight:900;
- background:linear-gradient(100deg,var(--blue),#a4fff0);
- padding:15px 27px;border-radius:12px;
- box-shadow:0 0 25px #00d9ff55;
- transition:.2s;
+.primary {
+  padding:13px 22px;
+  border-radius:12px;
+  color:#07101a;
+  font-weight:900;
+  background:linear-gradient(100deg,var(--cyan),#9b8cff);
+  box-shadow:0 0 25px #42e8ff33;
 }
-.primary:hover{transform:translateY(-3px);box-shadow:0 0 35px #00d9ff99}
-.secondary{
- background:#ffffff0a;border:1px solid #ffffff25;
- color:white;padding:13px 20px;border-radius:11px;
+.primary:hover {transform:translateY(-2px);filter:brightness(1.08)}
+.section-title {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin:34px 0 18px;
+  gap:12px;
 }
-.stats{
- display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
- margin-top:30px;
+.section-title h2 {margin:0;font-size:26px}
+.section-title small {color:var(--muted)}
+.games {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.game-card {
+  position:relative;
+  overflow:hidden;
+  text-align:left;
+  padding:0;
+  border-radius:19px;
+  background:linear-gradient(145deg,#1a1c3b,#101124);
+  border:1px solid #ffffff1a;
+  color:var(--text);
+  transition:.2s;
+  min-height:220px;
 }
-.stat{
- background:#15162a;border:1px solid #ffffff15;
- border-radius:12px;padding:12px 20px;min-width:120px;
+.game-card:hover {
+  transform:translateY(-5px);
+  border-color:#42e8ff88;
+  box-shadow:0 12px 35px #0006;
 }
-.stat strong{display:block;color:var(--blue);font-size:21px}
-.stat small{color:var(--muted)}
-.section{max-width:1150px;margin:55px auto;padding:0 20px}
-.section-title{
- font-family:Orbitron,sans-serif;font-size:23px;margin-bottom:22px;
+.art {
+  height:125px;
+  display:grid;
+  place-items:center;
+  font-size:64px;
+  background:radial-gradient(circle,#443b9b,#14152d 68%);
+  text-shadow:0 0 25px #42e8ff;
 }
-.games{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
- gap:18px;
+.game-card:nth-child(2) .art {background:radial-gradient(circle,#8a315f,#21152f 68%)}
+.game-card:nth-child(3) .art {background:radial-gradient(circle,#176e70,#101b2d 68%)}
+.card-info {padding:15px}
+.card-info h3 {margin:0 0 7px}
+.card-info p {margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.tag {
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 9px;
+  border-radius:8px;
+  background:#42e8ff18;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:bold;
 }
-.game-card{
- min-height:270px;position:relative;overflow:hidden;
- border:1px solid #ffffff1b;border-radius:19px;
- background:linear-gradient(145deg,#171932,#0d0e1c);
- padding:22px;transition:.25s;
+.panel {
+  margin:26px 0 55px;
+  padding:24px;
+  border:1px solid #ffffff20;
+  border-radius:20px;
+  background:linear-gradient(145deg,#171832ee,#101124ee);
+  box-shadow:0 18px 55px #0005;
 }
-.game-card:hover{
- transform:translateY(-7px);
- border-color:var(--blue);
- box-shadow:0 12px 40px #00d9ff20;
+.hidden {display:none!important}
+.game-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.game-icon{font-size:55px;margin:15px 0}
-.game-card h3{font-family:Orbitron,sans-serif;font-size:18px}
-.game-card p{color:var(--muted);font-size:13px;line-height:1.6}
-.age{
- display:inline-block;color:#b9a5ff;background:#8a55ff20;
- border:1px solid #a855f755;padding:5px 9px;
- border-radius:20px;font-size:11px;
+.game-head h2 {margin:0}
+.back {background:#ffffff12;color:var(--text);padding:10px 14px;border-radius:10px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat {background:#08091899;padding:13px;border-radius:12px;text-align:center}
+.stat b {display:block;font-size:23px;color:var(--cyan);margin-top:5px}
+.muted {color:var(--muted)}
+.click-area {text-align:center;padding:25px 10px}
+.energy-button {
+  width:min(230px,60vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  font-size:72px;
+  color:white;
+  background:
+    radial-gradient(circle at 35% 25%,#fff8,#ffffff00 25%),
+    linear-gradient(145deg,#f7a928,#e84b20 48%,#8b35e8);
+  border:8px solid #ffffff22;
+  box-shadow:0 0 0 8px #ff9c2b12,0 0 45px #ff6b35aa,inset 0 -12px 20px #0005;
+  transition:transform .08s;
 }
-.play-btn{
- width:100%;margin-top:17px;padding:12px;
- border:0;border-radius:10px;
- color:white;font-weight:800;
- background:linear-gradient(90deg,#7438dc,#167fdc);
+.energy-button:active {transform:scale(.92)}
+.click-hint {color:var(--muted);margin-top:14px}
+.shop {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shop button {
+  background:#252747;
+  color:white;
+  padding:13px;
+  border-radius:12px;
+  text-align:left;
+  border:1px solid #ffffff15;
 }
-.play-btn:hover{filter:brightness(1.2)}
-.screen{
- display:none;max-width:950px;margin:35px auto;padding:20px;
+.shop button:hover {border-color:var(--cyan)}
+.shop small {display:block;color:var(--muted);margin-top:5px}
+.reaction-box {
+  height:230px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:#252747;
+  margin:18px 0;
+  cursor:pointer;
+  user-select:none;
+  font-size:22px;
+  font-weight:bold;
+  padding:20px;
 }
-.screen.active{display:block}
-.back{
- border:1px solid #ffffff25;background:#17182c;
- color:white;padding:10px 17px;border-radius:10px;
+.reaction-box.wait {background:#653b20}
+.reaction-box.ready {background:#087d55}
+.reaction-box.result {background:#26305a}
+.race-wrap {
+  position:relative;
+  width:min(440px,100%);
+  height:390px;
+  margin:18px auto;
+  background:linear-gradient(90deg,#24263b 0 12%,#30334d 12% 88%,#24263b 88%);
+  border:5px solid #555977;
+  border-radius:14px;
+  overflow:hidden;
 }
-.game-panel{
- margin-top:20px;background:#111326;
- border:1px solid #ffffff20;border-radius:20px;
- padding:25px;text-align:center;
+.road-line {
+  position:absolute;
+  left:50%;
+  top:-20px;
+  width:7px;
+  height:80px;
+  background:#ffffffaa;
+  transform:translateX(-50%);
+  box-shadow:0 125px #ffffffaa,0 250px #ffffffaa;
+  animation:road 1s linear infinite;
 }
-.game-panel h2{font-family:Orbitron,sans-serif}
-.big-number{
- font-family:Orbitron,sans-serif;
- font-size:clamp(38px,9vw,75px);
- color:var(--blue);text-shadow:0 0 25px #00d9ff77;
- margin:20px 0;
+.car {
+  position:absolute;
+  bottom:25px;
+  left:calc(50% - 22px);
+  font-size:43px;
+  filter:drop-shadow(0 8px 5px #0008);
+  transition:left .08s;
 }
-.click-orb{
- width:190px;height:190px;border-radius:50%;
- border:5px solid #a855f7;
- background:radial-gradient(circle at 35% 30%,#6f42bd,#17102f 65%);
- color:white;font-size:24px;font-weight:900;
- box-shadow:0 0 30px #a855f799,inset 0 0 25px #a855f755;
- transition:transform .08s;
+.obstacle {position:absolute;top:-50px;font-size:34px}
+.race-controls {display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.race-controls button {
+  padding:13px 24px;
+  border-radius:12px;
+  background:#30345c;
+  color:white;
+  font-weight:bold;
 }
-.click-orb:active{transform:scale(.91)}
-.click-orb:hover{box-shadow:0 0 55px #a855f7}
-.shop{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:12px;margin-top:20px;
+.race-controls button:active {background:#514c9a}
+@keyframes road {to{transform:translate(-50%,125px)}}
+@keyframes pulse {50%{filter:brightness(1.4)}}
+.pulse {animation:pulse 1.2s infinite}
+footer {
+  border-top:1px solid #ffffff18;
+  padding:25px 0;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  line-height:1.7;
 }
-.shop-item{
- padding:15px;background:#191a30;border:1px solid #ffffff20;
- border-radius:12px;text-align:left;
-}
-.shop-item button{
- width:100%;margin-top:10px;background:#6535bd;
- color:white;border:0;border-radius:8px;padding:10px;
-}
-.game-info{color:var(--muted);font-size:13px}
-#reactionArea{
- min-height:250px;display:grid;place-items:center;
- border-radius:15px;background:#202238;margin-top:20px;
- cursor:pointer;font-size:23px;font-weight:900;
-}
-#reactionArea.ready{background:#20c77b;color:#07130e}
-#reactionArea.wait{background:#d64b5d}
-#raceCanvas{
- display:block;width:100%;max-width:500px;
- height:auto;margin:15px auto;
- background:#101421;border:2px solid #4d3c85;
- border-radius:12px;
-}
-.race-controls{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-.race-controls button{
- background:#35305b;color:white;border:1px solid #8b67ef;
- padding:14px 25px;border-radius:12px;font-size:20px;
-}
-#scareArea{
- min-height:260px;display:grid;place-items:center;
- background:#08080e;border:1px solid #ffffff20;
- border-radius:15px;margin-top:20px;overflow:hidden;
-}
-#scareText{font-size:25px;text-align:center;padding:20px}
-.flash{animation:flash .2s alternate 5}
-@keyframes flash{from{background:#08080e}to{background:#62265e}}
-@keyframes float{50%{transform:translateY(-12px)}}
-@keyframes glow{50%{text-shadow:0 0 30px #00eaff}}
-@keyframes drift{to{transform:translateX(-50%) rotate(-5deg)}}
-@keyframes smoke{
- 0%{opacity:.8;transform:scale(.4) translateY(0)}
- 100%{opacity:0;transform:scale(2.5) translateY(-50px)}
-}
-.smoke{
- position:absolute;width:25px;height:25px;border-radius:50%;
- background:#a8b2c5;filter:blur(5px);
- animation:smoke 1s forwards;pointer-events:none;
-}
-.footer{
- text-align:center;padding:40px 15px;color:#777993;
- border-top:1px solid #ffffff15;margin-top:70px;font-size:12px;
-}
-.toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:#1b2040;border:1px solid var(--blue);
- padding:12px 20px;border-radius:12px;z-index:100;
- box-shadow:0 0 25px #00d9ff44;display:none;
-}
-@media(max-width:600px){
- .topbar{padding:13px 4%}
- .logo{font-size:17px}
- .nav button{padding:8px;font-size:12px}
- .hero{margin-top:25px}
- .section{margin-top:35px}
+.notice {color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:760px) {
+  .games {grid-template-columns:1fr}
+  .game-card {min-height:190px}
+  .art {height:100px}
+  .navlinks {gap:10px;font-size:12px}
+  .hero {padding-top:45px}
+  .shop {grid-template-columns:1fr 1fr}
+  .stats {grid-template-columns:1fr 1fr}
+  .panel {padding:16px}
 }
 </style>
 </head>
-<body>
 
-<header class="topbar">
- <div class="logo">ENERGY <span>GAMES</span></div>
- <nav class="nav">
-  <button onclick="goHome()">Главная</button>
-  <button onclick="showToast('Добро пожаловать в ENERGY GAMES!')">⚡ Игры</button>
- </nav>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" onclick="showHome();return false">⚡ <span>ENERGY</span> GAMES</a>
+    <nav class="navlinks">
+      <a href="#games" onclick="showHome()">Игры</a>
+      <a href="#about">О портале</a>
+    </nav>
+  </div>
 </header>
 
-<main id="home">
- <section class="hero">
-  <div class="eyebrow">WELCOME TO THE FUTURE</div>
-  <h1>ENERGY <span class="gradient">GAMES</span></h1>
-  <p>Твоя игровая вселенная. Клики, скорость, гонки и испытания.<br>Выбирай игру и начинай приключение!</p>
-  <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">▶ ВЫБРАТЬ ИГРУ</button>
-  <div class="stats">
-   <div class="stat"><strong id="gameCount">04</strong><small>ИГРЫ</small></div>
-   <div class="stat"><strong id="totalClicks">0</strong><small>КЛИКОВ</small></div>
-   <div class="stat"><strong>∞</strong><small>ЭНЕРГИЯ</small></div>
-  </div>
- </section>
+<main class="wrap">
+<section class="hero" id="home">
+  <span class="eyebrow">⚡ FREE BROWSER GAMES</span>
+  <h1>ТВОЯ ИГРОВАЯ<br><span class="gradient">ЭНЕРГИЯ</span></h1>
+  <p>Добро пожаловать в ENERGY GAMES — игровой портал с бесплатными мини-играми. Качай реакцию, ставь рекорды и открывай новые испытания прямо в браузере!</p>
+  <a class="primary" href="#games">ВЫБРАТЬ ИГРУ ↓</a>
+</section>
 
- <section class="section" id="games">
-  <div class="section-title">⚡ ВЫБЕРИ СВОЮ ИГРУ</div>
-  <div class="games">
-   <article class="game-card">
-    <span class="age">6+</span>
-    <div class="game-icon">⚡</div>
-    <h3>ENERGY CLICKER</h3>
-    <p>Кликай, собирай энергию, покупай улучшения и открывай новые уровни!</p>
-    <button class="play-btn" onclick="openGame('clicker')">ИГРАТЬ →</button>
-   </article>
-   <article class="game-card">
-    <span class="age">6+</span>
-    <div class="game-icon">🏎️</div>
-    <h3>NEON DRIFT</h3>
-    <p>Управляй машиной, уворачивайся от препятствий и собирай очки.</p>
-    <button class="play-btn" onclick="openGame('racing')">ИГРАТЬ →</button>
-   </article>
-   <article class="game-card">
-    <span class="age">6+</span>
-    <div class="game-icon">⚡</div>
-    <h3>REACTION TEST</h3>
-    <p>Проверь свою реакцию. Сможешь нажать быстрее всех?</p>
-    <button class="play-btn" onclick="openGame('reaction')">ИГРАТЬ →</button>
-   </article>
-   <article class="game-card">
-    <span class="age">10+</span>
-    <div class="game-icon">👁️</div>
-    <h3>DON'T BLINK</h3>
-    <p>Следи за экраном и будь готов к неожиданным событиям.</p>
-    <button class="play-btn" onclick="openGame('scare')">ИГРАТЬ →</button>
-   </article>
+<section id="games">
+  <div class="section-title">
+    <h2>🎮 Выбери игру</h2>
+    <small>Новые испытания впереди</small>
   </div>
- </section>
+
+  <div class="games">
+    <button class="game-card" onclick="openGame('clicker')">
+      <div class="art">⚡</div>
+      <div class="card-info">
+        <h3>Energy Clicker</h3>
+        <p>Кликай, собирай энергию, покупай улучшения и открывай новые уровни.</p>
+        <span class="tag">ОСНОВНАЯ ИГРА · 6+</span>
+      </div>
+    </button>
+
+    <button class="game-card" onclick="openGame('reaction')">
+      <div class="art">🎯</div>
+      <div class="card-info">
+        <h3>Реакция PRO</h3>
+        <p>Дождись зелёного сигнала и нажми как можно быстрее. Побей свой рекорд!</p>
+        <span class="tag">АРКАДА · 6+</span>
+      </div>
+    </button>
+
+    <button class="game-card" onclick="openGame('race')">
+      <div class="art">🏎️</div>
+      <div class="card-info">
+        <h3>Neon Drift</h3>
+        <p>Управляй машиной, уворачивайся от препятствий и продержись дольше.</p>
+        <span class="tag">ГОНКИ · 6+</span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<section class="panel hidden" id="clicker">
+  <div class="game-head">
+    <h2>⚡ ENERGY CLICKER</h2>
+    <button class="back" onclick="showHome()">← Все игры</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">Энергия<b id="energy">0</b></div>
+    <div class="stat">Монеты<b id="coins">0</b></div>
+    <div class="stat">Уровень<b id="level">1</b></div>
+  </div>
+
+  <div class="click-area">
+    <button class="energy-button" id="tap" aria-label="Нажать и получить энергию">⚡</button>
+    <div class="click-hint">Нажимай на кнопку и собирай энергию!</div>
+    <p class="muted">Сила клика: <b id="power">1</b> · До следующего уровня: <b id="next">100</b></p>
+  </div>
+
+  <h3>🛒 Улучшения</h3>
+  <div class="shop">
+    <button onclick="buyUpgrade('power')">
+      💥 Сильный клик
+      <small>Цена: <span id="powerCost">25</span> монет · +1 за клик</small>
+    </button>
+    <button onclick="buyUpgrade('auto')">
+      🤖 Автокликер
+      <small>Цена: <span id="autoCost">100</span> монет · +1 энергия/сек</small>
+    </button>
+    <button onclick="buyUpgrade('boost')">
+      🚀 Турбо-режим
+      <small>Цена: <span id="boostCost">250</span> монет · +5 за клик</small>
+    </button>
+  </div>
+  <p class="notice">Прогресс сохраняется в этом браузере. Монеты игровые и не являются настоящими деньгами.</p>
+</section>
+
+<section class="panel hidden" id="reaction">
+  <div class="game-head">
+    <h2>🎯 РЕАКЦИЯ PRO</h2>
+    <button class="back" onclick="showHome()">← Все игры</button>
+  </div>
+  <p class="muted">Нажми «Старт», дождись зелёного поля и быстро нажми на него. Не нажимай раньше времени!</p>
+  <div class="stats">
+    <div class="stat">Твой результат<b id="reactionTime">—</b></div>
+    <div class="stat">Рекорд<b id="reactionBest">—</b></div>
+  </div>
+  <button class="primary" id="reactionStart" onclick="startReaction()">СТАРТ</button>
+  <div class="reaction-box" id="reactionBox">Нажми «Старт», чтобы начать</div>
+</section>
+
+<section class="panel hidden" id="race">
+  <div class="game-head">
+    <h2>🏎️ NEON DRIFT</h2>
+    <button class="back" onclick="showHome()">← Все игры</button>
+  </div>
+  <p class="muted">Уворачивайся от машин! Управление: ← → или кнопки ниже. На телефоне используй кнопки.</p>
+  <div class="stats">
+    <div class="stat">Счёт<b id="raceScore">0</b></div>
+    <div class="stat">Рекорд<b id="raceBest">0</b></div>
+  </div>
+  <div class="race-wrap" id="raceWrap">
+    <div class="road-line"></div>
+    <div class="car" id="playerCar">🏎️</div>
+  </div>
+  <div class="race-controls">
+    <button onclick="moveCar(-1)">← ВЛЕВО</button>
+    <button onclick="startRace()">▶ СТАРТ / ЗАНОВО</button>
+    <button onclick="moveCar(1)">ВПРАВО →</button>
+  </div>
+  <p class="notice" id="raceMessage">Нажми «Старт», чтобы начать гонку.</p>
+</section>
+
+<section id="about" class="section-title">
+  <h2>🌌 Что такое ENERGY GAMES?</h2>
+</section>
+<p class="muted" style="line-height:1.7;max-width:850px">
+ENERGY GAMES — это игровой портал с бесплатными мини-играми, которые запускаются прямо на странице без установки. Здесь можно играть в кликер, проверять скорость реакции и проходить простые аркадные гонки. Портал будет пополняться новыми играми и испытаниями.
+</p>
 </main>
 
-<!-- CLICKER -->
-<section class="screen" id="clicker">
- <button class="back" onclick="goHome()">← Назад</button>
- <div class="game-panel">
-  <div class="eyebrow">ENERGY CLICKER</div>
-  <h2>СОБИРАЙ ЭНЕРГИЮ</h2>
-  <div class="big-number" id="energy">0</div>
-  <p class="game-info">Твои виртуальные монеты: <b id="coins">0</b> 🪙</p>
-  <p class="game-info">Уровень: <b id="level">1</b> · Сила клика: <b id="power">1</b></p>
-  <button class="click-orb" id="clickOrb" onclick="clickEnergy(event)">⚡ CLICK</button>
-  <p class="game-info" id="clickMessage">Нажимай на кнопку и собирай энергию!</p>
-  <div class="shop">
-   <div class="shop-item">
-    <h3>💪 Сила клика</h3>
-    <p>Увеличивает энергию за клик.</p>
-    <b id="powerCost">Стоимость: 25</b>
-    <button onclick="buyPower()">Купить</button>
-   </div>
-   <div class="shop-item">
-    <h3>🤖 Автокликер</h3>
-    <p>Сам добавляет энергию.</p>
-    <b id="autoCost">Стоимость: 100</b>
-    <button onclick="buyAuto()">Купить</button>
-   </div>
-   <div class="shop-item">
-    <h3>🟠 Bitcoin Button</h3>
-    <p>Красивая золотая игровая кнопка.</p>
-    <b>Стоимость: 250</b>
-    <button onclick="buySkin()">Открыть скин</button>
-   </div>
-   <div class="shop-item">
-    <h3>💎 Diamond Button</h3>
-    <p>Редкий сияющий скин.</p>
-    <b>Стоимость: 500</b>
-    <button onclick="buyDiamond()">Открыть скин</button>
-   </div>
+<footer>
+  <div class="wrap">
+    © 2026 ENERGY GAMES · Бесплатные браузерные мини-игры<br>
+    Играй честно, тренируй реакцию и получай удовольствие!
   </div>
- </div>
-</section>
-
-<!-- RACING -->
-<section class="screen" id="racing">
- <button class="back" onclick="goHome()">← Назад</button>
- <div class="game-panel">
-  <div class="eyebrow">NEON DRIFT</div>
-  <h2>🏎️ NEON RACING</h2>
-  <p class="game-info">Управляй машинкой и избегай препятствий!</p>
-  <canvas id="raceCanvas" width="500" height="600"></canvas>
-  <div class="race-controls">
-   <button onpointerdown="raceLeft=true" onpointerup="raceLeft=false" onpointerleave="raceLeft=false">⬅</button>
-   <button onpointerdown="raceRight=true" onpointerup="raceRight=false" onpointerleave="raceRight=false">➡</button>
-  </div>
-  <p>Счёт: <b id="raceScore">0</b></p>
-  <button class="primary" onclick="startRace()">▶ НАЧАТЬ ГОНКУ</button>
-  <p class="game-info">На компьютере также работают стрелки ← и →.</p>
- </div>
-</section>
-
-<!-- REACTION -->
-<section class="screen" id="reaction">
- <button class="back" onclick="goHome()">← Назад</button>
- <div class="game-panel">
-  <div class="eyebrow">REACTION TEST</div>
-  <h2>⚡ ПРОВЕРЬ РЕАКЦИЮ</h2>
-  <p>Нажми кнопку, когда поле станет зелёным.</p>
-  <div id="reactionArea" onclick="reactionClick()">НАЖМИ «СТАРТ»</div>
-  <button class="primary" style="margin-top:20px" onclick="startReaction()">НАЧАТЬ</button>
-  <h3 id="reactionResult">Твой результат появится здесь</h3>
-  <p class="game-info">Рекорд: <b id="reactionBest">—</b></p>
- </div>
-</section>
-
-<!-- DON'T BLINK -->
-<section class="screen" id="scare">
- <button class="back" onclick="goHome()">← Назад</button>
- <div class="game-panel">
-  <div class="eyebrow">DON'T BLINK</div>
-  <h2>👁️ НЕ ОТВЛЕКАЙСЯ</h2>
-  <p>Смотри на экран. Найди момент, когда изменится символ.</p>
-  <div id="scareArea">
-   <div id="scareText">Готов проверить внимательность?</div>
-  </div>
-  <button class="primary" style="margin-top:20px" onclick="startScare()">НАЧАТЬ ИСПЫТАНИЕ</button>
-  <p class="game-info" id="scareResult">Будь внимателен!</p>
- </div>
-</section>
-
-<footer class="footer">
- <div class="logo">ENERGY GAMES</div>
- <p>Играй. Развивай реакцию. Собирай энергию.</p>
- <p>© 2026 ENERGY GAMES · Все игровые монеты виртуальные.</p>
 </footer>
-<div class="toast" id="toast"></div>
 
 <script>
-/* =========================
-   MAIN NAVIGATION
-========================= */
-const screens = document.querySelectorAll('.screen');
-function openGame(id){
- document.getElementById('home').style.display='none';
- screens.forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function goHome(){
- screens.forEach(s=>s.classList.remove('active'));
- document.getElementById('home').style.display='block';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function showToast(message){
- const t=document.getElementById('toast');
- t.textContent=message;t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',2300);
+const $ = id => document.getElementById(id);
+
+function showHome() {
+  ['clicker','reaction','race'].forEach(id => $(id).classList.add('hidden'));
+  $('home').classList.remove('hidden');
+  $('games').classList.remove('hidden');
+  $('about').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* =========================
-   SAVE DATA
-========================= */
-let save={
- energy:0,coins:0,power:1,auto:0,
- powerCost:25,autoCost:100,
- skin:'classic',skins:[],
- totalClicks:0
+function openGame(id) {
+  $('home').classList.add('hidden');
+  $('games').classList.add('hidden');
+  $('about').classList.add('hidden');
+  ['clicker','reaction','race'].forEach(x => $(x).classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='clicker') renderClicker();
+  if(id==='reaction') loadReactionBest();
+  if(id==='race') loadRaceBest();
+}
+
+/* ENERGY CLICKER */
+let save;
+try {
+  save = JSON.parse(localStorage.getItem('energyGamesSave')) || {};
+} catch(e) {
+  save = {};
+}
+
+let game = {
+  energy:save.energy || 0,
+  coins:save.coins || 0,
+  power:save.power || 1,
+  level:save.level || 1,
+  auto:save.auto || 0,
+  boost:save.boost || 0
 };
-try{
- const old=JSON.parse(localStorage.getItem('energyGamesSave'));
- if(old) save={...save,...old};
-}catch(e){}
-function saveGame(){
- localStorage.setItem('energyGamesSave',JSON.stringify(save));
+
+function persist() {
+  localStorage.setItem('energyGamesSave',JSON.stringify(game));
 }
-function updateStats(){
- document.getElementById('energy').textContent=Math.floor(save.energy);
- document.getElementById('coins').textContent=Math.floor(save.coins);
- document.getElementById('level').textContent=1+Math.floor(save.totalClicks/100);
- document.getElementById('power').textContent=save.power;
- document.getElementById('powerCost').textContent='Стоимость: '+save.powerCost;
- document.getElementById('autoCost').textContent='Стоимость: '+save.autoCost;
- document.getElementById('totalClicks').textContent=save.totalClicks;
- const orb=document.getElementById('clickOrb');
- orb.style.background=save.skin==='bitcoin'
-  ?'radial-gradient(circle at 30% 30%,#ffe17b,#a85a00)'
-  :save.skin==='diamond'
-  ?'radial-gradient(circle at 30% 30%,#a8ffff,#135d9b)'
-  :'radial-gradient(circle at 35% 30%,#6f42bd,#17102f 65%)';
- orb.textContent=save.skin==='bitcoin'?'₿ CLICK':save.skin==='diamond'?'💎 CLICK':'⚡ CLICK';
+
+function renderClicker() {
+  $('energy').textContent = Math.floor(game.energy);
+  $('coins').textContent = Math.floor(game.coins);
+  $('level').textContent = game.level;
+  $('power').textContent = game.power + game.boost * 5;
+  $('next').textContent = Math.max(0,game.level * 100 - game.energy);
+  $('powerCost').textContent = 25 * game.power;
+  $('autoCost').textContent = 100 * (game.auto + 1);
+  $('boostCost').textContent = 250 * (game.boost + 1);
 }
-function clickEnergy(event){
- save.energy+=save.power;
- save.coins+=save.power;
- save.totalClicks++;
- updateStats();saveGame();
- const orb=document.getElementById('clickOrb');
- orb.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:160});
- const msg=document.getElementById('clickMessage');
- msg.textContent='+'+save.power+' энергии! Отличный клик!';
- if(event){
-  const r=orb.getBoundingClientRect();
-  const pop=document.createElement('span');
-  pop.textContent='+'+save.power;
-  pop.style.cssText='position:fixed;left:'+(event.clientX-10)+'px;top:'+(event.clientY-10)+'px;color:#31ffad;font-weight:900;pointer-events:none;z-index:50;animation:float .7s forwards';
-  document.body.appendChild(pop);setTimeout(()=>pop.remove(),700);
- }
+
+function gain() {
+  let amount = game.power + game.boost * 5;
+  game.energy += amount;
+  game.coins += Math.max(1,Math.floor(amount/2));
+
+  while(game.energy >= game.level * 100) {
+    game.level++;
+  }
+
+  persist();
+  renderClicker();
+
+  const b = $('tap');
+  b.style.transform = 'scale(.92)';
+  setTimeout(() => b.style.transform = '',75);
 }
-function buyPower(){
- if(save.coins<save.powerCost)return showToast('Недостаточно монет!');
- save.coins-=save.powerCost;save.power++;save.powerCost=Math.ceil(save.powerCost*1.7);
- updateStats();saveGame();showToast('Сила клика увеличена!');
+
+$('tap').addEventListener('click',gain);
+
+function buyUpgrade(type) {
+  let cost = type==='power' ? 25*game.power :
+             type==='auto' ? 100*(game.auto+1) :
+             250*(game.boost+1);
+
+  if(game.coins < cost) {
+    alert('Не хватает монет! Продолжай играть и собирай энергию.');
+    return;
+  }
+
+  game.coins -= cost;
+
+  if(type==='power') game.power++;
+  if(type==='auto') game.auto++;
+  if(type==='boost') game.boost++;
+
+  persist();
+  renderClicker();
 }
-function buyAuto(){
- if(save.coins<save.autoCost)return showToast('Недостаточно монет!');
- save.coins-=save.autoCost;save.auto++;save.autoCost=Math.ceil(save.autoCost*1.8);
- updateStats();saveGame();showToast('Автокликер куплен!');
-}
-function buySkin(){
- if(save.skins.includes('bitcoin'))return showToast('Скин уже открыт!');
- if(save.coins<250)return showToast('Нужно 250 монет!');
- save.coins-=250;save.skins.push('bitcoin');save.skin='bitcoin';
- updateStats();saveGame();showToast('Bitcoin Button открыт!');
-}
-function buyDiamond(){
- if(save.skins.includes('diamond'))return showToast('Скин уже открыт!');
- if(save.coins<500)return showToast('Нужно 500 монет!');
- save.coins-=500;save.skins.push('diamond');save.skin='diamond';
- updateStats();saveGame();showToast('Diamond Button открыт!');
-}
-setInterval(()=>{
- if(save.auto>0){
-  save.energy+=save.auto;save.coins+=save.auto;
-  updateStats();saveGame();
- }
+
+setInterval(() => {
+  if(game.auto) {
+    game.energy += game.auto;
+    game.coins += Math.max(1,Math.floor(game.auto/2));
+
+    while(game.energy >= game.level * 100) {
+      game.level++;
+    }
+
+    persist();
+    renderClicker();
+  }
 },1000);
-updateStats();
 
-/* =========================
-   REACTION TEST
-========================= */
-let reactionState='idle',reactionStart=0,reactionTimer=null;
-let reactionBest=Number(localStorage.getItem('reactionBest')||0);
-document.getElementById('reactionBest').textContent=reactionBest?reactionBest+' мс':'—';
-function startReaction(){
- clearTimeout(reactionTimer);
- reactionState='wait';
- const area=document.getElementById('reactionArea');
- area.className='wait';area.textContent='ЖДИ ЗЕЛЁНОГО СИГНАЛА...';
- document.getElementById('reactionResult').textContent='Не нажимай раньше времени!';
- reactionTimer=setTimeout(()=>{
-  reactionState='ready';reactionStart=performance.now();
-  area.className='ready';area.textContent='ЖМИ СЕЙЧАС!';
- },1500+Math.random()*3500);
+/* REACTION GAME */
+let reactionTimer = null;
+let reactionStarted = 0;
+let reactionState = 'idle';
+
+function loadReactionBest() {
+  let b = localStorage.getItem('energyReactionBest');
+  $('reactionBest').textContent = b ? b+' мс' : '—';
 }
-function reactionClick(){
- const area=document.getElementById('reactionArea');
- if(reactionState==='wait'){
-  clearTimeout(reactionTimer);reactionState='idle';
-  area.className='';area.textContent='Слишком рано! Попробуй ещё.';
-  document.getElementById('reactionResult').textContent='Подожди зелёного сигнала.';
- }else if(reactionState==='ready'){
-  const ms=Math.round(performance.now()-reactionStart);
-  reactionState='idle';area.className='';
-  area.textContent='Результат: '+ms+' мс';
-  document.getElementById('reactionResult').textContent='Твоя реакция: '+ms+' мс';
-  if(!reactionBest||ms<reactionBest){
-   reactionBest=ms;localStorage.setItem('reactionBest',ms);
-   document.getElementById('reactionBest').textContent=ms+' мс';
-   showToast('Новый рекорд!');
+
+function startReaction() {
+  clearTimeout(reactionTimer);
+  reactionState = 'wait';
+  $('reactionBox').className = 'reaction-box wait';
+  $('reactionBox').textContent = 'ЖДИ ЗЕЛЁНОГО СИГНАЛА…';
+  $('reactionTime').textContent = '—';
+  $('reactionStart').disabled = true;
+
+  reactionTimer = setTimeout(() => {
+    reactionState = 'ready';
+    reactionStarted = performance.now();
+    $('reactionBox').className = 'reaction-box ready pulse';
+    $('reactionBox').textContent = 'ЖМИ СЕЙЧАС!';
+  },1200+Math.random()*3000);
+}
+
+$('reactionBox').addEventListener('click',() => {
+  if(reactionState==='wait') {
+    clearTimeout(reactionTimer);
+    reactionState = 'early';
+    $('reactionBox').className = 'reaction-box result';
+    $('reactionBox').textContent = 'Слишком рано! Попробуй ещё раз.';
+    $('reactionStart').disabled = false;
+  } else if(reactionState==='ready') {
+    let t = Math.round(performance.now()-reactionStarted);
+    reactionState = 'done';
+    $('reactionBox').className = 'reaction-box result';
+    $('reactionBox').textContent = 'Твоя реакция: '+t+' мс';
+    $('reactionTime').textContent = t+' мс';
+
+    let old = Number(localStorage.getItem('energyReactionBest')) || 99999;
+    if(t < old) localStorage.setItem('energyReactionBest',t);
+
+    loadReactionBest();
+    $('reactionStart').disabled = false;
   }
- }
+});
+
+/* NEON DRIFT */
+const race = {
+  lane:1,
+  score:0,
+  running:false,
+  obstacles:[],
+  last:0,
+  raf:0
+};
+
+function loadRaceBest() {
+  $('raceBest').textContent = localStorage.getItem('energyRaceBest') || '0';
 }
 
-/* =========================
-   NEON DRIFT RACING
-========================= */
-const canvas=document.getElementById('raceCanvas');
-const ctx=canvas.getContext('2d');
-let car={x:230,y:480,w:38,h:65};
-let obstacles=[],raceScore=0,raceRunning=false;
-let raceLeft=false,raceRight=false,roadOffset=0,raceFrame=0;
-let raceAnimation=null;
-function drawCar(x,y){
- ctx.save();ctx.translate(x,y);
- ctx.shadowBlur=18;ctx.shadowColor='#00d9ff';
- ctx.fillStyle='#00c9ee';
- ctx.fillRect(4,5,30,55);
- ctx.fillStyle='#142c46';ctx.fillRect(8,13,22,15);
- ctx.fillStyle='#101326';ctx.fillRect(8,35,22,18);
- ctx.fillStyle='#ffffff';ctx.fillRect(2,13,4,12);ctx.fillRect(32,13,4,12);
- ctx.fillStyle='#ff365f';ctx.fillRect(5,55,7,5);ctx.fillRect(26,55,7,5);
- ctx.restore();
+function moveCar(d) {
+  race.lane = Math.max(0,Math.min(2,race.lane+d));
+  $('playerCar').style.left = `calc(${16.7+race.lane*33.3}% - 22px)`;
 }
-function drawRace(){
- ctx.clearRect(0,0,500,600);
- ctx.fillStyle='#121522';ctx.fillRect(0,0,500,600);
- ctx.fillStyle='#25263a';ctx.fillRect(65,0,370,600);
- ctx.strokeStyle='#d2d6e8';ctx.lineWidth=5;ctx.setLineDash([35,30]);
- ctx.lineDashOffset=-roadOffset;ctx.beginPath();
- ctx.moveTo(250,0);ctx.lineTo(250,600);ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle='#31ffad';ctx.fillRect(65,0,4,600);
- ctx.fillStyle='#a855f7';ctx.fillRect(431,0,4,600);
- obstacles.forEach(o=>{
-  ctx.fillStyle='#ff426d';ctx.shadowBlur=15;ctx.shadowColor='#ff426d';
-  ctx.fillRect(o.x,o.y,40,50);ctx.shadowBlur=0;
-  ctx.fillStyle='#fff';ctx.fillRect(o.x+7,o.y+8,26,6);
- });
- drawCar(car.x,car.y);
- ctx.fillStyle='#fff';ctx.font='18px Orbitron';ctx.fillText('SCORE '+raceScore,15,28);
-}
-function startRace(){
- cancelAnimationFrame(raceAnimation);
- car.x=230;obstacles=[];raceScore=0;raceRunning=true;raceFrame=0;
- document.getElementById('raceScore').textContent='0';
- raceLoop();
-}
-function raceLoop(){
- if(!raceRunning)return;
- raceFrame++;roadOffset=(roadOffset+7)%65;
- if(raceLeft)car.x-=6;if(raceRight)car.x+=6;
- car.x=Math.max(75,Math.min(385,car.x));
- if(raceFrame%65===0){
-  obstacles.push({x:85+Math.random()*290,y:-60});
- }
- obstacles.forEach(o=>o.y+=5);
- obstacles=obstacles.filter(o=>o.y<650);
- for(const o of obstacles){
-  if(car.x<o.x+38&&car.x+38>o.x&&car.y<o.y+48&&car.y+65>o.y){
-   raceRunning=false;
-   showToast('Гонка окончена! Счёт: '+raceScore);
-   drawRace();return;
+
+function startRace() {
+  cancelAnimationFrame(race.raf);
+  race.running = true;
+  race.score = 0;
+  race.obstacles = [];
+  race.last = performance.now();
+
+  $('raceMessage').textContent = 'Гонка началась! Уворачивайся от препятствий.';
+  $('raceWrap').querySelectorAll('.obstacle').forEach(x => x.remove());
+
+  function frame(now) {
+    if(!race.running) return;
+
+    let dt = Math.min(40,now-race.last);
+    race.last = now;
+    race.score += dt/100;
+    $('raceScore').textContent = Math.floor(race.score);
+
+    if(Math.random()<.025) {
+      let lane = Math.floor(Math.random()*3);
+      let el = document.createElement('div');
+      el.className = 'obstacle';
+      el.textContent = '🚗';
+      el.style.left = `calc(${16.7+lane*33.3}% - 17px)`;
+      el.style.top = '-45px';
+      $('raceWrap').appendChild(el);
+      race.obstacles.push({el,lane,y:-45});
+    }
+
+    for(let i=race.obstacles.length-1;i>=0;i--) {
+      let o = race.obstacles[i];
+      o.y += dt*.24;
+      o.el.style.top = o.y+'px';
+
+      if(o.y>315 && o.y<365 && o.lane===race.lane) {
+        endRace();
+        return;
+      }
+
+      if(o.y>410) {
+        o.el.remove();
+        race.obstacles.splice(i,1);
+      }
+    }
+
+    race.raf = requestAnimationFrame(frame);
   }
- }
- if(raceFrame%10===0)raceScore++;
- document.getElementById('raceScore').textContent=raceScore;
- drawRace();raceAnimation=requestAnimationFrame(raceLoop);
-}
-document.addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft')raceLeft=true;
- if(e.key==='ArrowRight')raceRight=true;
-});
-document.addEventListener('keyup',e=>{
- if(e.key==='ArrowLeft')raceLeft=false;
- if(e.key==='ArrowRight')raceRight=false;
-});
-drawRace();
 
-/* =========================
-   DON'T BLINK
-========================= */
-let scareTimeout=null;
-function startScare(){
- clearTimeout(scareTimeout);
- const area=document.getElementById('scareArea');
- const text=document.getElementById('scareText');
- area.classList.remove('flash');
- text.textContent='Смотри внимательно...';
- document.getElementById('scareResult').textContent='Жди изменения символа.';
- scareTimeout=setTimeout(()=>{
-  area.classList.add('flash');
-  text.textContent='👁️';
-  document.getElementById('scareResult').textContent='Что изменилось? Нажми, когда увидишь!';
-  scareTimeout=setTimeout(()=>{
-   area.classList.remove('flash');
-   text.textContent='✨';
-   document.getElementById('scareResult').textContent='Испытание завершено! Ты был внимателен.';
-  },1400);
- },1800+Math.random()*2500);
+  race.raf = requestAnimationFrame(frame);
 }
 
-/* =========================
-   KEYBOARD SHORTCUT
-========================= */
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')goHome();
+function endRace() {
+  race.running = false;
+  cancelAnimationFrame(race.raf);
+
+  let score = Math.floor(race.score);
+  let best = Number(localStorage.getItem('energyRaceBest')) || 0;
+
+  if(score>best) {
+    localStorage.setItem('energyRaceBest',score);
+  }
+
+  loadRaceBest();
+  $('raceMessage').textContent =
+    'Игра окончена! Твой счёт: '+score+
+    '. Нажми «Старт / заново», чтобы попробовать ещё раз.';
+}
+
+document.addEventListener('keydown',e => {
+  if(!$('race').classList.contains('hidden')) {
+    if(e.key==='ArrowLeft') moveCar(-1);
+    if(e.key==='ArrowRight') moveCar(1);
+  }
 });
+
+renderClicker();
+loadReactionBest();
+loadRaceBest();
 </script>
 </body>
 </html>
